@@ -11,11 +11,17 @@ export default function Placements() {
   const [error, setError] = useState("");
 
   const searchJobs = async () => {
+    if (!role.trim() || !location.trim()) {
+      setError("Enter both a role and location to search for jobs.");
+      setResults(null);
+      return;
+    }
 
     try {
 
       setLoading(true);
       setError("");
+      setResults(null);
 
       const res = await API.post(
         "/jobs/search",
@@ -33,7 +39,10 @@ export default function Placements() {
       console.error(err);
 
       setError(
-        "Failed to fetch job openings."
+        err.response?.data?.detail ||
+        (err.response
+          ? `Job search failed (${err.response.status}). Please try again.`
+          : "Could not reach the EnggBot API. Check the deployed API URL and try again.")
       );
 
     } finally {
@@ -241,6 +250,12 @@ export default function Placements() {
 
         </div>
 
+      )}
+
+      {results && !Array.isArray(results.data) && !error && (
+        <div role="alert" className="glass p-6 rounded-3xl text-center text-amber-200">
+          The job search provider returned an unexpected response. Check the API configuration and try again.
+        </div>
       )}
 
       {/* NO RESULTS */}
