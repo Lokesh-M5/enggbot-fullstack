@@ -1,0 +1,26 @@
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local development artifacts and private user data
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+backend/data/
+backend/uploads/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.sqlite3
+*.db
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

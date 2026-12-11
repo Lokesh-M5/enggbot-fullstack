@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+openai
+google-generativeai
+scikit-learn
+pandas
+numpy
+sentence-transformers
+chromadb
+pypdf
+python-multipart
+psycopg[binary]
