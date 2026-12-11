@@ -45,7 +45,13 @@ def _offline_chat_response(user_message, api_key_invalid=False):
             "Break the question into the goal, the key concepts involved, and one practical example. "
             "Share your target role or a specific topic for more focused guidance."
         )
-    reason = "Gemini rejected the configured API key. " if api_key_invalid else "Gemini AI is temporarily unavailable. "
+    key_configured = bool(os.getenv("GEMINI_API_KEY", "").strip())
+    if not key_configured:
+        reason = "Gemini is not configured. Add GEMINI_API_KEY to the enggbot-api service environment in Render. "
+    elif api_key_invalid:
+        reason = "Gemini rejected GEMINI_API_KEY. Replace it with a valid key in the enggbot-api service environment in Render. "
+    else:
+        reason = "Gemini AI is temporarily unavailable. "
     return reason + "Here is practical guidance while the AI connection is fixed: " + guidance
 
 
